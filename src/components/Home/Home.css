@@ -5,6 +5,7 @@
     color: white;
     margin: 30px 0;
     height: 100vh;
+    gap: 20px;
 }
 
 .home-content h3 {
@@ -53,9 +54,21 @@ span {
     border: black;
 }
 
+.home-img {
+    background-color: black;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 150px;
+    height: 450px;
+}
+
 .home-img img {
-    width: 35vw;
+    width: 20vw;
     animation: floatImage 4s ease-in-out infinite;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 100px;
 }
 
 @keyframes floatImage {
@@ -64,7 +77,7 @@ span {
     }
 
     50% {
-        transform: translateY(-2.4rem);
+        transform: translateY(-1.5rem);
     }
 
     100% {
@@ -77,6 +90,10 @@ span {
         flex-direction: column;
         margin-bottom: 0;
         height: 100vh;
+    }
+
+    .home-content {
+        margin-top: 70px;
     }
 
     .home-img {
@@ -92,12 +109,11 @@ span {
 @media (max-width: 748px) {
     .home {
         flex-direction: column;
-        margin-bottom: 0;
-        height: 700px;
+        margin-bottom: 20px;
     }
 
     .home-content {
-        margin-top: 20px;
+        margin-top: 70px;
     }
 
     .home-content h3 {
@@ -125,5 +141,20 @@ span {
 @media (max-width: 400px) {
     .home-img img {
         width: 80vw;
+    }
+    .home {
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+}
+
+@media (max-width: 380px) {
+    .home {
+        margin-top: 130px;
+        margin-bottom: 120px;
+    }
+
+    .home-img img {
+        width: 70vw;
     }
 }

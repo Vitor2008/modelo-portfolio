@@ -20,6 +20,69 @@ const Projects = () => {
         <div className='projects'>
             <div className="container-projects animate__animated animate__fadeIn">
 
+                <div className="img-port clinica">
+                    <div className="overlay">
+                        <h1 className="title-project">
+                            Sistema SISo
+                        </h1>
+                        <p>Sistema completo de gestão para clínicas odontológicas, desenvolvida para simplificar 
+                            processos, aumentar a produtividade e melhorar a experiência de pacientes e profissionais.
+                        </p>
+
+                        <div className='tech'>
+                            <ul className="example-2">
+
+                                <li className="icon-content">
+                                    <a
+                                        aria-label="React"
+                                        data-social="React"
+                                    >
+                                        <div className="filled"></div>
+                                        <img src={react_icon} alt='logo react' />
+                                    </a>
+                                    <div className="tooltip">React</div>
+                                </li>
+
+                                <li className="icon-content">
+                                    <a
+                                        aria-label="TypeScrip"
+                                        data-social="TypeScrip"
+                                    >
+                                        <div className="filled"></div>
+                                        <img src={typescript} alt='logo typescript' />
+                                    </a>
+                                    <div className="tooltip">TypeScrip</div>
+                                </li>
+                                <li className="icon-content">
+                                    <a
+                                        aria-label="Vs"
+                                        data-social="Vite"
+                                    >
+                                        <div className="filled"></div>
+                                        <img src={vite} alt='logo vite' />
+                                    </a>
+                                    <div className="tooltip">Vite</div>
+                                </li>
+                                <li className="icon-content">
+                                    <a
+                                        aria-label="vsCode"
+                                        data-social="vsCode"
+                                    >
+                                        <div className="filled"></div>
+                                        <img src={vsCode} alt='logo vsCode' />
+                                    </a>
+                                    <div className="tooltip">VSCode</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                       <div className='footer-project'>
+                            <Button text='Ver projeto' onClick={() => window.open('https://front-consultorio-odontologico.vercel.app/', '_blank')}></Button>
+                            <Button text='Ver Repositório' onClick={() => window.open('https://github.com/Vitor2008/front-consultorio-odontologico', '_blank')}></Button>
+                        </div>
+                    </div>
+                </div>
+
                 <div className="img-port easedelivery">
                     <div className="overlay">
                         <h1 className="title-project">

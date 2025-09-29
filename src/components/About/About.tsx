@@ -5,7 +5,7 @@ const About = () => {
     return (
         <div className='about'>
             <div className='about-img animate__animated animate__fadeInLeft'>
-                <img src={img_about} width={450} alt='about img' />
+                <img src={img_about} width={300} alt='about img' />
             </div>
             <div className='about-content animate__animated animate__fadeInRight'>
                 <h3 className=''>SOBRE MIM</h3>

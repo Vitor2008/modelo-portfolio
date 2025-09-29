@@ -22,6 +22,15 @@
     font-size: 15px;
 }
 
+.about-img {
+    width: 80%;
+}
+
+.about-img img{
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 100px;
+}
+
 @media (min-width: 768px) and (max-width: 1024px) {
     .about {
         flex-direction: column-reverse;
