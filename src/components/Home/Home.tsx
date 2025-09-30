@@ -4,7 +4,7 @@ import './Home.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faInstagram, faLinkedin, faGithub } from '@fortawesome/free-brands-svg-icons';
 import img_banner from '../../assets/img/banner.png'
-import doc from '../../assets/doc/Curriculo Vitor Almeida.pdf'
+import doc from '../../assets/doc/curriculo_vitor_almeida.pdf'
 import Button from '../Button/Button'
 import appsettings from '../../../appsettings.json'
 
