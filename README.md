@@ -26,10 +26,11 @@ npm run preview   # serve o build final em http://localhost:5191
 
 ## Publicação
 
-O build usa caminhos relativos e funciona em qualquer hospedagem estática.
+O site oficial fica na **Vercel**, em https://vitoralmeida.dev.br. O `vercel.json` define o comando
+de build, a pasta `dist` e os cabeçalhos de cache e segurança.
 
-- **Netlify**: conecte o repositório. O `netlify.toml` já define o comando de build, a pasta `dist` e o cache.
-- **Vercel**: importe o repositório. Comando `npm run build`, pasta de saída `dist`.
+A **Netlify** ficou só para redirecionar o endereço antigo (`portfoliovitoralmeida.netlify.app`) para o
+novo, com redirecionamento permanente (301), configurado no `netlify.toml`.
 
 Depois de publicar:
 

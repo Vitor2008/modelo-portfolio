@@ -3,7 +3,7 @@
 
 export const site = {
   // Endereço final do site (sem barra no fim). Usado em canonical, sitemap e Open Graph.
-  url: 'https://portfoliovitoralmeida.netlify.app',
+  url: 'https://vitoralmeida.dev.br',
   name: 'Vitor Almeida',
   role: 'Engenheiro de software',
   whatsapp: '5565992738553',

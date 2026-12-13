@@ -1,3 +1,6 @@
+# O site oficial agora fica na Vercel, em vitoralmeida.dev.br.
+# A Netlify só redireciona o endereço antigo (portfoliovitoralmeida.netlify.app) para o novo,
+# para links já compartilhados e o Google seguirem para o lugar certo.
 [build]
   command = "npm run build"
   publish = "dist"
@@ -5,15 +8,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Arquivos com hash no nome nunca mudam: o navegador pode guardar por um ano.
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "SAMEORIGIN"
+[[redirects]]
+  from = "/*"
+  to = "https://vitoralmeida.dev.br/:splat"
+  status = 301
+  force = true
