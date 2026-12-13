@@ -1,0 +1,171 @@
+.panel {
+  position: relative;
+  min-height: 31.5rem;
+  padding: 1.2rem 1.4rem 2.6rem;
+  border-radius: var(--radius);
+  background: var(--branco);
+  color: var(--tinta);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid rgb(16 26 58 / 0.12);
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--suave);
+}
+
+.panel__dots {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.panel__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 7px;
+  background: var(--nevoa);
+  transition:
+    width 0.4s var(--ease),
+    background-color 0.3s;
+}
+
+.panel__dots .is-on {
+  width: 20px;
+  background: var(--fio);
+}
+
+.panel__title {
+  min-height: 2.1em;
+  margin-top: 1.15rem;
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+  font-stretch: 78%;
+  font-weight: 740;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  animation: panel-in 0.5s var(--ease) both;
+}
+
+.panel__steps {
+  margin-top: 1.1rem;
+}
+
+.panel__steps li {
+  position: relative;
+  min-height: 6.1rem;
+  padding-left: 2.8rem;
+}
+
+.panel__steps li:last-child {
+  min-height: 0;
+}
+
+/* O fio entre um passo e o outro: o trilho fica parado e o preenchimento desce. */
+.panel__steps li:not(:last-child)::before,
+.panel__steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--nevoa);
+}
+
+.panel__steps li:not(:last-child)::after {
+  background: var(--fio);
+  transform-origin: 50% 0;
+  animation: panel-wire 0.6s calc(var(--d) + 0.25s) linear both;
+}
+
+.panel__node {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--nevoa);
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--branco);
+  animation: panel-node 0.85s var(--d) both;
+}
+
+.panel__node svg {
+  animation: panel-in 0.3s calc(var(--d) + 0.6s) both;
+}
+
+.panel__kind,
+.panel__steps b,
+.panel__detail {
+  display: block;
+  animation: panel-in 0.5s var(--d) var(--ease) both;
+}
+
+.panel__kind {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--fio);
+}
+
+.panel__steps b {
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.panel__steps li:last-child .panel__kind {
+  color: var(--cerrado);
+}
+
+.panel__detail {
+  margin-top: 0.15rem;
+  font-size: 0.93rem;
+  line-height: 1.35;
+  color: var(--suave);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes panel-wire {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes panel-node {
+  0% {
+    border-color: var(--nevoa);
+    background: var(--branco);
+    box-shadow: 0 0 0 0 rgb(43 80 240 / 0);
+  }
+  25%,
+  65% {
+    border-color: var(--fio);
+    background: var(--fio);
+    box-shadow: 0 0 0 7px rgb(43 80 240 / 0.16);
+  }
+  100% {
+    border-color: var(--cerrado);
+    background: var(--cerrado);
+    box-shadow: 0 0 0 0 rgb(23 144 111 / 0);
+  }
+}
+
+@media (max-width: 860px) {
+  .panel {
+    min-height: 30rem;
+  }
+}

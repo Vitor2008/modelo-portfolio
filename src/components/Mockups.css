@@ -1,0 +1,500 @@
+.mock {
+  width: 100%;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  user-select: none;
+}
+
+/* As animações só rodam com o projeto visível na tela. */
+.mock,
+.mock * {
+  animation-play-state: paused;
+}
+
+.is-live .mock,
+.is-live .mock * {
+  animation-play-state: running;
+}
+
+/* ---------- Marcaí: tablet de ponto ---------- */
+.ponto {
+  position: relative;
+  max-width: 400px;
+  margin-inline: auto;
+  padding: 12px;
+  border-radius: 28px;
+  background: #060b1c;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 40px 70px -30px rgb(0 0 0 / 0.7);
+  overflow: hidden;
+}
+
+.ponto__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px 12px;
+  color: #cfd7f2;
+  font-size: 0.95rem;
+}
+
+.ponto__bar b {
+  color: var(--branco);
+  font-stretch: 85%;
+}
+
+.ponto__cam {
+  position: relative;
+  aspect-ratio: 4 / 3.6;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #31406f, #1b2650 70%);
+  overflow: hidden;
+}
+
+.ponto__face {
+  position: absolute;
+  inset: 8% 18% 0;
+  width: 64%;
+  height: 92%;
+  fill: #8e9cc9;
+}
+
+.ponto__oval {
+  position: absolute;
+  inset: 9% 29% 22%;
+  border: 3px dashed rgb(255 255 255 / 0.75);
+  border-radius: 50%;
+  animation: ponto-oval 7s infinite;
+}
+
+.ponto__scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, rgb(255 176 31 / 0.4));
+  border-bottom: 2px solid var(--manga);
+  animation: ponto-scan 7s infinite;
+}
+
+.ponto__hint {
+  position: absolute;
+  inset: auto 0 12px;
+  text-align: center;
+  color: var(--branco);
+  font-weight: 600;
+  font-size: 1rem;
+  animation: ponto-hint 7s infinite;
+}
+
+.ponto__sheet {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--tinta);
+  animation: ponto-sheet 7s infinite;
+}
+
+.ponto__sheet b,
+.ponto__sheet small {
+  display: block;
+}
+
+.ponto__sheet b {
+  font-size: 1.05rem;
+}
+
+.ponto__sheet small {
+  color: var(--suave);
+  font-size: 0.86rem;
+}
+
+.ponto__ok {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--cerrado);
+  color: var(--branco);
+}
+
+@keyframes ponto-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  42% {
+    transform: translateY(360%);
+    opacity: 1;
+  }
+  46%,
+  100% {
+    transform: translateY(360%);
+    opacity: 0;
+  }
+}
+
+@keyframes ponto-oval {
+  0%,
+  42% {
+    border-color: rgb(255 255 255 / 0.75);
+    border-style: dashed;
+  }
+  46%,
+  94% {
+    border-color: var(--cerrado-claro);
+    border-style: solid;
+  }
+}
+
+@keyframes ponto-hint {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ponto-sheet {
+  0%,
+  46% {
+    transform: translateY(130%);
+  }
+  54%,
+  92% {
+    transform: translateY(0);
+  }
+  98%,
+  100% {
+    transform: translateY(130%);
+  }
+}
+
+/* ---------- Easy Delivery: quadro de pedidos ---------- */
+.board {
+  --gap: 10px;
+  --card: 84px;
+  --colpad: 8px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--branco);
+  color: var(--tinta);
+  box-shadow: 0 40px 70px -34px rgb(8 16 60 / 0.75);
+}
+
+.board__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e3e8f4;
+}
+
+.board__top b {
+  font-size: 1.05rem;
+  font-stretch: 85%;
+}
+
+.board__top span {
+  color: var(--suave);
+}
+
+.board__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.board__col {
+  display: grid;
+  align-content: start;
+  gap: var(--gap);
+  min-height: calc(var(--card) * 2 + 46px);
+  padding: var(--colpad);
+  border-radius: 12px;
+  background: var(--papel);
+}
+
+.board__col > i {
+  font-style: normal;
+  font-weight: 650;
+  font-size: 0.78rem;
+  color: var(--suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board__gap,
+.board__card {
+  height: var(--card);
+}
+
+.board__card {
+  display: grid;
+  align-content: space-between;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--branco);
+  box-shadow: 0 1px 0 #dfe5f3;
+  overflow: hidden;
+}
+
+.board__card b {
+  font-size: 0.8rem;
+  color: var(--fio);
+}
+
+.board__card span {
+  font-weight: 560;
+  line-height: 1.15;
+}
+
+.board__card em {
+  font-style: normal;
+  color: var(--suave);
+  font-size: 0.76rem;
+}
+
+.board__card--moving {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px var(--manga),
+    0 14px 24px -12px rgb(16 26 58 / 0.45);
+  animation: board-move 9s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+@keyframes board-move {
+  0%,
+  20% {
+    transform: none;
+    opacity: 1;
+  }
+  30%,
+  52% {
+    transform: translateX(calc(100% + var(--gap) + 2 * var(--colpad)));
+    opacity: 1;
+  }
+  62%,
+  86% {
+    transform: translateX(calc(200% + 2 * var(--gap) + 4 * var(--colpad)));
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(calc(200% + 2 * var(--gap) + 4 * var(--colpad)));
+    opacity: 0;
+  }
+  93% {
+    transform: none;
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Mentor IA: edital e simulado ---------- */
+.study {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1px #dde3f1;
+}
+
+.study__file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--branco);
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.study__file svg {
+  fill: none;
+  stroke: var(--fio);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.study__read {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--cerrado);
+  transform-origin: left;
+  animation: study-read 8s infinite;
+}
+
+.study__question {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--branco);
+  animation: study-in 8s infinite;
+}
+
+.study__question small {
+  color: var(--suave);
+}
+
+.study__question p {
+  margin-block: 4px 10px;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.study__question ol {
+  display: grid;
+  gap: 6px;
+  counter-reset: option;
+}
+
+.study__question li {
+  display: flex;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px #dde3f1;
+  counter-increment: option;
+}
+
+.study__question li::before {
+  content: counter(option, upper-alpha);
+  font-weight: 700;
+  color: var(--suave);
+}
+
+.study__question li:first-child {
+  animation: study-right 8s infinite;
+}
+
+.study__bars {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--branco);
+}
+
+.study__bars div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.study__bars i {
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(var(--fio), var(--fio)) 0 0 / var(--to) 100% no-repeat #e3e8f4;
+  animation: study-bar 8s infinite;
+}
+
+@keyframes study-read {
+  0% {
+    transform: scaleX(0);
+  }
+  22%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes study-in {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  30%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes study-right {
+  0%,
+  52% {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px #dde3f1;
+  }
+  58%,
+  100% {
+    background: #dcf5ec;
+    box-shadow: inset 0 0 0 2px var(--cerrado);
+  }
+}
+
+@keyframes study-bar {
+  0%,
+  60% {
+    background-size: 0 100%;
+  }
+  78%,
+  100% {
+    background-size: var(--to) 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .mock {
+    font-size: 0.74rem;
+  }
+
+  .board {
+    --gap: 6px;
+    --card: 78px;
+    --colpad: 6px;
+    padding: 10px;
+  }
+
+  .board__card {
+    padding: 7px;
+  }
+
+  .board__card em,
+  .board__top span {
+    display: none;
+  }
+}
+
+/* Sem movimento, cada tela fica parada no estado final. */
+@media (prefers-reduced-motion: reduce) {
+  .mock * {
+    animation: none !important;
+  }
+
+  .ponto__scan,
+  .ponto__hint {
+    display: none;
+  }
+
+  .ponto__oval {
+    border: 3px solid var(--cerrado-claro);
+  }
+
+  .study__question li:first-child {
+    background: #dcf5ec;
+    box-shadow: inset 0 0 0 2px var(--cerrado);
+  }
+}

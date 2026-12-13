@@ -1,52 +1,42 @@
-import 'animate.css'
-import Navbar from "./components/Navbar/Navbar"
-import Home from "./components/Home/Home"
-import Title from "./components/Title/Title"
-import About from "./components/About/About"
-import Skills from "./components/Skills/Skills"
-import Services from "./components/Services/Services"
-import Projects from "./components/Projects/Projects"
-import Contact from "./components/Contact/Contact"
-import Footer from "./components/Footer/Footer"
+import '@fontsource-variable/bricolage-grotesque/wdth.css'
+import './styles/base.css'
+import { LazyMotion } from 'motion/react'
+import { About } from './components/About'
+import { Contact } from './components/Contact'
+import { Diagnostic } from './components/Diagnostic'
+import { Faq } from './components/Faq'
+import { FloatCta } from './components/FloatCta'
+import { Flow } from './components/Flow'
+import { Footer } from './components/Footer'
+import { Hero } from './components/Hero'
+import { Nav } from './components/Nav'
+import { Process } from './components/Process'
+import { Projects } from './components/Projects'
+import { Services } from './components/Services'
 
-function App() {
+const loadFeatures = () => import('./motion-features').then((module) => module.default)
 
+export default function App() {
   return (
-    <div>
-      <Navbar />
-      <div className="site-container">
-        <Home />
-      </div>
-      <div className="back-black">
-        <div className="site-container">
-          <About />
-        </div>
-      </div>
-      <div className="site-container">
-        <Title subTitle="Skills" title="Principais Skills" classColor=""></Title>
-        <Skills />
-      </div>
-      <div className="back-black">
-        <div className="site-container">
-          <Title subTitle="Serviços" title="Minhas Especialidades" classColor=""></Title>
-          <Services />
-        </div>
-      </div>
-      <div className="site-container">
-        <Title subTitle="Projetos" title="Projetos em Destaque" classColor=""></Title>
+    // O motor de animação é baixado em paralelo, depois do conteúdo já estar na tela.
+    <LazyMotion features={loadFeatures} strict>
+      <a className="skip" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+      <Nav />
+      <main id="conteudo">
+        <Hero />
+        <Diagnostic />
+        <Flow />
+        <Services />
         <Projects />
-      </div>
-      <div className="back-black">
-        <div className="site-container">
-          <Title subTitle="Contato" title="Entre em Contato" classColor=""></Title>
-          <Contact />
-        </div>
-      </div>
-      <div className="site-container">
-        <Footer />
-      </div>
-    </div>
+        <Process />
+        <About />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <FloatCta />
+    </LazyMotion>
   )
 }
-
-export default App

@@ -1,7 +1,10 @@
-import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()]
+  // Caminhos relativos: o mesmo build funciona na Netlify, Vercel ou GitHub Pages.
+  base: './',
+  plugins: [react()],
+  server: { port: 5190 },
+  preview: { port: 5191 },
 })

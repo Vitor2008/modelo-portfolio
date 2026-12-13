@@ -1,37 +1,61 @@
-# Portfólio 
-Portfólio Profissional - Vitor Almeida 🧑‍💼
+# Portfólio Vitor Almeida
 
+Site profissional de uma página: React 19, TypeScript, Vite e Motion. O build gera HTML estático
+(pré-renderizado), então o Google recebe o conteúdo pronto, sem depender de JavaScript.
 
-# Descrição do Projeto 🚀
-Este é um projeto de portfólio profissional desenvolvido com React e TypeScript, com o objetivo de apresentar minhas habilidades, experiências e projetos como Desenvolver FullStack. 
+## Rodando
 
+```bash
+npm install
+npm run dev       # http://localhost:5190
+npm run build     # typecheck, build e pré-renderização em dist/
+npm run preview   # serve o build final em http://localhost:5191
+```
 
-## Estrutura do Projeto 📁
-O projeto é organizado em componentes reutilizáveis, com foco em performance, acessibilidade e boas práticas de desenvolvimento front-end.
+## O que editar
 
-## Funcionalidades 📌
-- Página inicial com apresentação pessoal
-- Seção de habilidades técnicas
-- Lista de projetos com links e descrições
-- Contato via formulário ou redes sociais
-- Design responsivo para diferentes dispositivos
+| O que                                   | Onde                                             |
+| --------------------------------------- | ------------------------------------------------ |
+| Textos, serviços, projetos, FAQ, links  | `src/site.ts`                                    |
+| Endereço final do site (SEO)            | `url` em `src/site.ts`                           |
+| Telas do sistema de eventos             | `public/projetos/eventos-*.webp` (1920 x 1200)   |
+| Verificação do Google Search Console    | `googleSiteVerification` em `src/site.ts`        |
+| Cenas do painel do topo                 | `hero.pains` em `src/site.ts`                    |
+| Cores e tipografia                      | `src/styles/base.css`                            |
+| Imagem de compartilhamento (WhatsApp)   | `public/og.png` (1200 x 630)                     |
 
+## Publicação
 
-# :hammer_and_wrench: Tecnologias
+O build usa caminhos relativos e funciona em qualquer hospedagem estática.
 
-- [<img align="center" alt="React" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg"> React](https://react.dev/)
-- [<img align="center" alt="TypeScript" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg"> TypeScript](https://www.typescriptlang.org/)
-- [<img align="center" alt="Vite" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg"> Vite](https://vitejs.dev/)
+- **Netlify**: conecte o repositório. O `netlify.toml` já define o comando de build, a pasta `dist` e o cache.
+- **Vercel**: importe o repositório. Comando `npm run build`, pasta de saída `dist`.
 
+Depois de publicar:
 
-# :hammer_and_pick: Ferramentas
+1. Confirme que `url` em `src/site.ts` é o endereço definitivo. Ele alimenta canonical, sitemap e Open Graph.
+2. Cadastre o site no [Google Search Console](https://search.google.com/search-console) e envie `/sitemap.xml`.
+3. O site não informa cidade de propósito. Se um dia quiser aparecer em buscas locais
+   ("desenvolvedor de sistemas em <cidade>"), o caminho é um Perfil da Empresa no Google, que funciona
+   separado do site.
 
-- [<img align="center" alt="VSCode" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg"> Visual Studio Code](https://code.visualstudio.com/)
-- [<img align="center" alt="Git" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg"> Git](https://www.git.com/)
-- [<img align="center" alt="GitHub" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg"> GitHub](https://git-scm.com/)
+## SEO já incluído
 
+- HTML pré-renderizado, um `h1`, hierarquia de títulos e texto real em todas as seções
+- `title`, `description`, canonical, Open Graph e Twitter Card
+- Dados estruturados (JSON-LD): `Person`, `ProfessionalService`, `WebSite` e `FAQPage`
+- `sitemap.xml` e `robots.txt` gerados no build
+- Fonte auto-hospedada com preload, sem requisição a terceiros
+- Animações respeitam `prefers-reduced-motion`
 
-## Layout do Projeto 🖼️
-![Portfólio](./src/assets/img/portfoliovitor.jpeg)
+## Estrutura
 
-
+```
+src/
+  site.ts            conteúdo e dados de contato
+  seo.ts             tags do <head> e dados estruturados
+  App.tsx            ordem das seções
+  components/        uma pasta plana: cada seção com seu .tsx e .css
+  styles/base.css    cores, tipografia, botões
+scripts/prerender.mjs  gera o HTML estático, o sitemap e o robots
+```
